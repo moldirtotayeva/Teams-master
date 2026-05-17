@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::menu}"></div>
+    <div class="row mt-5">
+        <div>
+            <p class="text-start ">Заполните анкету и дождитесь одобрения завки</p>
+        </div>
+    </div>
+
+    <form th:action="@{/user/save}" th:object="${player}" method="post">
+        <div class="mb-3 mt-3">
+            <label for="inputName" class="form-label">Фамилия Имя Отчество:</label>
+            <input type="text" class="form-control" id="inputName" th:field="*{name}">
+        </div>
+
+        <div class="mb-3">
+            <label for="inputAge" class="form-label">Возраст:</label>
+            <input type="number" class="form-control" id="inputAge" th:field="*{age}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Пол:</label>
+            <select class="form-control" th:field="*{gender}">
+                <option value="">-- выберите --</option>
+                <option th:each="g : ${T(org.example.tournamentbracketservice.entity.Gender).values()}"
+                        th:value="${g}"
+                        th:text="${g}">
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="inputHeight" class="form-label">Рост:</label>
+            <input type="number" class="form-control" id="inputHeight" th:field="*{height}">
+        </div>
+
+        <div class="mb-3">
+            <label for="inputWeight" class="form-label">Вес:</label>
+            <input type="number" class="form-control" id="inputWeight" th:field="*{weight}">
+        </div>
+
+        <div class="mb-3">
+            <label for="textareaInfo" class="form-label">Дополнительная информация:</label>
+            <textarea class="form-control" id="textareaInfo" rows="3" th:field="*{info}"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+    </form>
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

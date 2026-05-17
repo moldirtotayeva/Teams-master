@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::panel}"></div>
+
+    <form class="mt-5" th:action="@{/admin/schedule/save}" th:object="${schedule}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="row mb-2">
+
+            <div class="col-md-5">
+                <select name="firstTeam" class="form-control">
+                    <option value="">Выберите команду</option>
+                    <option th:each="team : ${teams}"
+                            th:value="${team.id}"
+                            th:text="${team.name}"
+                            th:selected="${schedule.firstTeam != null && team.id == schedule.firstTeam.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <input type="datetime-local"
+                       th:field="*{date}"
+                       class="form-control"/>
+            </div>
+
+            <div class="col-md-5">
+                <select name="secondTeam" class="form-control">
+                    <option value="">Выберите команду</option>
+                    <option th:each="team : ${teams}"
+                            th:value="${team.id}"
+                            th:text="${team.name}"
+                            th:selected="${schedule.secondTeam != null && team.id == schedule.secondTeam.id}">
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary" th:text="${schedule.id == null ? 'Добавить' : 'Сохранить'}">
+        </button>
+    </form>
+
+    <div class="row mt-5">
+        <div class="col-12 mt-3 border secondary-subtle" th:each="scheduleDto : ${scheduleDtos}">
+            <div>
+                <p class="fs-6 text-center mt-2 mb-0"
+                   th:text="${#temporals.format(scheduleDto.date, 'dd.MM.yyyy HH:mm')}"></p>
+            </div>
+            <div class="d-flex">
+                <div class="col-5"><p class="fs-4 text-end" th:text="${scheduleDto.getFirstTeam()}"></p></div>
+                <div class="col-2"><p class="fs-4 text-center">VS</p></div>
+                <div class="col-5 text-"><p class="fs-4 text-start" th:text="${scheduleDto.getSecondTeam()}"></p></div>
+            </div>
+            <div class="col-auto" th:if="${!scheduleDto.finished &&
+            (scheduleDto.firstTeam == 'TBA' || scheduleDto.secondTeam == 'TBA')}">
+                <a th:href="@{/admin/schedule/edit/{id}(id=*{scheduleDto.id})}" class="btn btn-outline-primary mb-3">
+                    Назначить команду
+                </a>
+            </div>
+
+            <form th:action="@{/admin/schedule/winner}" method="post" th:if="${!scheduleDto.finished &&
+            scheduleDto.firstTeam != 'TBA' && scheduleDto.secondTeam != 'TBA'}">
+                <div class="mb-3">
+                    <input type="hidden" name="scheduleId"
+                           th:value="${scheduleDto.id}">
+
+                    <button class="btn btn-outline-primary"
+                            type="submit"
+                            name="winnerTeam"
+                            th:value="${scheduleDto.firstTeam}"
+                            th:text="'Победил ' + ${scheduleDto.firstTeam}">
+                    </button>
+
+                    <button class="btn btn-outline-primary"
+                            type="submit"
+                            name="winnerTeam"
+                            th:value="${scheduleDto.secondTeam}"
+                            th:text="'Победил ' + ${scheduleDto.secondTeam}">
+                    </button>
+                </div>
+            </form>
+            <div class="text-center mb-3" th:if="${scheduleDto.finished}">
+                <span class="text-danger fw-semibold" th:text="'Победитель: ' + ${scheduleDto.winnerTeam}"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <nav aria-label="Навигация по страницам">
+                <ul class="pagination justify-content-center">
+                    <li th:class="'page-item ' + ${number == 0 ? 'disabled' : ''}">
+                        <a class="page-link"
+                           th:href="@{/admin/schedule/{page}(page=${number - 1})}">
+                            Предыдущая
+                        </a>
+                    </li>
+
+                    <li th:class="'page-item ' + ${number == totalPages - 1 ? 'disabled' : ''}">
+                        <a class="page-link"
+                           th:href="@{/admin/schedule/{page}(page=${number + 1})}">
+                            Следующая
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

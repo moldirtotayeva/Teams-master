@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div class="row mt-5">
+        <form th:action="@{/register}" th:object="${user}" method="post">
+
+            <div class="mb-3">
+                <input type="text" class="form-control" th:field="*{login}" placeholder="Логин"/>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" class="form-control" th:field="*{password}" placeholder="Пароль"/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Регистрация</button>
+        </form>
+    </div>
+</div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

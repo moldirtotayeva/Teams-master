@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::panel}"></div>
+
+    <div class="row mt-5">
+        <div class="col-auto">
+            <a th:href="@{/admin/teams/new}" class="btn btn-primary mb-3">
+                Добавить команду
+            </a>
+        </div>
+
+        <div class="card mb-3" th:each="team : ${teams}">
+            <div class="row g-0">
+                <div class="col-md-4 my-3 text-center">
+                    <h5 class="card-title" th:text="${team.getName()}"></h5>
+                    <img th:src="@{/images/sample-image.jpg}" class="img-fluid rounded-start" alt="изображение команды">
+                </div>
+
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <div th:each="player : ${team.getPlayerDtos()}" class="mb-3 border-bottom pb-2">
+                            <h6 class="card-title" th:text="${player.getName()}"></h6>
+                            <p class="mb-1">
+                                Возраст: <span th:text="${player.getAge()}"></span>,
+                                пол: <span th:text="${player.getGender()}"></span>,
+                                рост: <span th:text="${player.getHeight()}"></span>,
+                                вес: <span th:text="${player.getWeight()}"></span>
+                            </p>
+                            <p class="text-muted small" th:text="${player.getInfo()}"></p>
+                        </div>
+
+                        <div class="col-auto">
+                            <a th:href="@{/admin/teams/{id}/edit(id=${team.id})}" class="btn btn-primary mb-3">
+                                Добавить
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <nav aria-label="Навигация по страницам">
+                <ul class="pagination justify-content-center">
+                    <li th:class="'page-item ' + ${number == 0 ? 'disabled' : ''}">
+                        <a class="page-link"
+                           th:href="@{/admin/teams/{id}(id=${number - 1})}">
+                            Предыдущая
+                        </a>
+                    </li>
+
+                    <li th:class="'page-item ' + ${number == totalPages - 1 ? 'disabled' : ''}">
+                        <a class="page-link"
+                           th:href="@{/admin/teams/{id}(id=${number + 1})}">
+                            Следующая
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

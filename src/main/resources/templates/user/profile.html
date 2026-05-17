@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::menu}"></div>
+
+    <div class="mb-3 row mt-5">
+        <label for="staticName" class="col-sm-4 col-form-label">Фамилия Имя Отчество:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticName" th:value="${player.name}">
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <label for="staticAge" class="col-sm-4 col-form-label">Возраст:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticAge" th:value="${player.getAge()}">
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <label for="staticGender" class="col-sm-4 col-form-label">Пол:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticGender"
+                   th:value="${player.getGender()}">
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <label for="staticHeight" class="col-sm-4 col-form-label">Рост:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticHeight"
+                   th:value="${player.getHeight()}">
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <label for="staticWeight" class="col-sm-4 col-form-label">Вес:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticWeight"
+                   th:value="${player.getWeight()}">
+        </div>
+    </div>
+
+    <div class="mb-3 row">
+        <label for="staticInfo" class="col-sm-4 col-form-label">Дополнительная информация:</label>
+        <div class="col-sm-8">
+            <input type="text" readonly class="form-control-plaintext" id="staticInfo" th:value="${player.getInfo()}">
+        </div>
+    </div>
+
+    <div class="col-auto">
+        <a th:href="@{/user/edit}" class="btn btn-primary mb-3"> Редактировать </a>
+    </div>
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

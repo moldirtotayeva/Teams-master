@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::panel}"></div>
+
+    <form class="mt-5" th:action="@{/admin/teams/update}" th:object="${team}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-4">
+            <label class="form-label">Команда</label>
+            <input type="text" th:field="*{name}" readonly/>
+        </div>
+
+        <div class="mb-3">
+            <div class="list-group">
+                <div th:each="player : ${players}" class="py-2">
+                    <div class="row align-items-center">
+                        <div class="col-5">
+                            <span th:text="${player.name}"></span>
+                        </div>
+                        <div class="col-7 d-flex justify-content-start">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   th:value="${player.id}"
+                                   th:field="*{playerIds}"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Сохранить
+        </button>
+    </form>
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>

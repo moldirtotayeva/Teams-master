@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<div th:fragment="menu" class="row mt-5 fst-italic">
+
+    <div class="col-8">
+        <ul class="nav justify-content-start">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/match}"> Расписание </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/teams}"> Команды </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/about}"> О турнире </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="col-4">
+        <ul class="nav justify-content-end align-items-center gap-2">
+            <!-- ГОСТЬ -->
+            <li class="nav-item" sec:authorize="isAnonymous()">
+                <a class="nav-link" th:href="@{/login}"> Вход </a>
+            </li>
+
+            <li class="nav-item" sec:authorize="isAnonymous()">
+                <a class="nav-link" th:href="@{/register}"> Регистрация </a>
+            </li>
+
+            <!-- USER -->
+            <li class="nav-item" sec:authorize="hasRole('USER')">
+                <a class="nav-link" th:href="@{/user/profile}"> Профиль </a>
+            </li>
+
+            <!-- ADMIN -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/panel}"> Управление </a>
+            </li>
+
+            <!-- LOGOUT -->
+            <li class="nav-item" sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-link nav-link p-0">
+                        Выход
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<div th:fragment="panel" class="row mt-5 fst-italic">
+    <div class="col-8">
+        <ul class="nav justify-content-start">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/players}"> Игроки </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/teams}"> Команды </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/schedule}"> Расписание </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="col-4">
+        <ul class="nav justify-content-end align-items-center">
+            <li class="nav-item">
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-link nav-link p-0 fst-italic">
+                        Выход
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

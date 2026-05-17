@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div class="row mt-5">
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <input type="text" class="form-control" name="username" placeholder="Логин"/>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" class="form-control" name="password" placeholder="Пароль"/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+    </div>
+</div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>
+
+

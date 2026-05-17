@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/title}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="container mt-5 flex-grow-1">
+    <div th:replace="~{fragments/header::panel}"></div>
+
+    <form th:action="@{/admin/teams/save}" th:object="${team}" method="post">
+        <div class="mb-3 mt-3">
+            <label for="inputName" class="form-label">Введите название команды</label>
+            <input type="text" class="form-control" id="inputName" th:field="*{name}">
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+    </form>
+
+</div>
+<div th:replace="~{fragments/footer::footer}"></div>
+<div th:replace="~{fragments/scripts}"></div>
+</body>
+</html>
